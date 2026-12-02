@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Şişe Odaları</title>
+<meta name="description" content="Her şişe bir sohbet odası: şişeni seç, çevir, çalkala, shot'ını iç, sohbete katıl.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Pinyon+Script&family=Inter+Tight:wght@300;500;700&family=Josefin+Sans:wght@400;600&family=Rye&family=UnifrakturMaguntia&display=block" rel="stylesheet">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-mode="lobby">
+<canvas id="c" aria-label="Şişe odaları sahnesi"></canvas>
+<div id="flash"></div>
+<div id="loading">Şişeler soğutuluyor…</div>
+
+<header class="ui top">
+  <button class="small ghost room-only" id="back" aria-label="Odalara dön">← Odalar</button>
+  <div class="brand lobby-only"><b>Şişe Odaları</b><i>bir şişe seç, sohbete gir</i></div>
+  <div class="chip room-only" id="state" role="status"><span class="dot"></span><span id="stateTxt">Ayık</span> · <span id="shots">0</span> shot</div>
+</header>
+
+<div id="toast" aria-live="polite"></div>
+
+<!-- Lobi: seçili odanın kartı -->
+<section class="ui bottom lobby-only" id="lobbyCard">
+  <div class="dots" id="dots"></div>
+  <div class="card">
+    <button class="arrow" id="prev" aria-label="Önceki oda">‹</button>
+    <div class="room-info"><small id="lbBottle">Gilbey's</small><h2 id="lbTitle">Sakin Masa</h2><p id="lbTag"></p></div>
+    <button class="arrow" id="next" aria-label="Sonraki oda">›</button>
+  </div>
+  <button id="enter" class="primary">Odaya gir</button>
+</section>
+
+<!-- Oda: shot kontrolleri -->
+<section class="ui bottom room-only" id="roomCtl">
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  <div class="row">
+    <button id="shot" class="primary">🥃 Shot iç</button>
+    <button class="small" id="ayil">☕ Ayıl</button>
+    <button class="small" id="chatToggle" aria-expanded="false">💬 Sohbet</button>
+    <button class="small" id="sensor">📱 Sensör</button>
+  </div>
+</section>
+
+<!-- Sohbet paneli -->
+<aside id="chat" class="room-only" aria-label="Oda sohbeti">
+  <div class="chat-head"><div><b id="chatTitle">Sakin Masa</b><small id="chatTag"></small></div><button class="small ghost" id="chatClose" aria-label="Sohbeti kapat">✕</button></div>
+  <p class="demo-note">Demo: mesajlar şimdilik yalnız bu tarayıcıda (sekmeler arası). Gerçek zamanlı sunucu → <a href="TASKS.md">TASKS.md</a> #1</p>
+  <ol id="msgs" aria-live="polite"></ol>
+  <form id="chatForm" autocomplete="off">
+    <input id="nick" maxlength="20" placeholder="Takma adın" aria-label="Takma ad">
+    <div class="send"><input id="msg" maxlength="400" placeholder="Bir şey yaz…" aria-label="Mesaj"><button class="primary small" type="submit">Gönder</button></div>
+  </form>
+</aside>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

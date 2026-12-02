@@ -1,0 +1,61 @@
+:root{--acc:#5dffc8;--ink:#eef7f3;--mute:rgba(238,247,243,.62);--glass:rgba(18,24,23,.48);--line:rgba(220,255,244,.2);--panel:380px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-weight:300;letter-spacing:.3em;font-size:12px;color:var(--mute);background:#000;transition:opacity .8s;z-index:5;text-transform:uppercase}
+body.ready #loading{opacity:0;pointer-events:none}
+.ui{position:fixed;left:0;right:0;pointer-events:none;z-index:2}
+.top{top:0;padding:max(16px,env(safe-area-inset-top)) 18px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bottom{bottom:0;padding:0 18px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+.brand b{display:block;font:900 24px/1 "Playfair Display",serif;letter-spacing:.01em}
+.brand i{font:22px/1.2 "Pinyon Script",cursive;color:var(--mute)}
+body[data-mode=lobby] .room-only,body[data-mode=room] .lobby-only{display:none!important}
+.chip{pointer-events:auto;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;box-shadow:0 0 10px var(--acc);vertical-align:1px}
+button{pointer-events:auto;font:inherit;color:var(--ink);cursor:pointer;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.35);transition:transform .12s,background .2s,border-color .3s}
+button:active{transform:scale(.95)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.primary{font-weight:700;font-size:18px;padding:14px 30px;border-color:color-mix(in srgb,var(--acc) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 34px color-mix(in srgb,var(--acc) 28%,transparent),0 10px 30px rgba(0,0,0,.35)}
+.small{font-size:14px;font-weight:500;padding:10px 14px}
+.ghost{background:transparent;box-shadow:none;backdrop-filter:none}
+#sensor{display:none}
+.card{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:12px 10px;width:min(440px,100%)}
+.room-info{flex:1;text-align:center;min-width:0}
+.room-info small{color:var(--mute);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+.room-info h2{margin:2px 0 2px;font:700 26px/1.1 "Inter Tight"}
+.room-info p{margin:0;color:var(--mute);font-size:14px}
+.arrow{width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;padding:0;flex:none}
+.dots{display:flex;gap:8px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,transform .3s}
+.dots i.on{background:var(--acc);transform:scale(1.3);box-shadow:0 0 10px var(--acc)}
+.meter{width:min(320px,80vw);height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#ffd36b,#ff5d7a);transition:width .4s}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+#flash{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 60%);opacity:0;transition:opacity .5s;z-index:1}
+#toast{position:fixed;left:50%;top:16%;transform:translateX(-50%);font:700 clamp(24px,5.5vw,44px)/1.05 "Inter Tight";text-align:center;pointer-events:none;opacity:0;transition:opacity .4s,transform .6s;text-shadow:0 4px 30px rgba(0,0,0,.6);z-index:3;white-space:nowrap}
+/* sohbet */
+#chat{position:fixed;z-index:4;display:flex;flex-direction:column;background:rgba(10,14,13,.72);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid var(--line)}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 8px 18px}
+.chat-head b{display:block;font-size:18px}.chat-head small{color:var(--mute);font-size:13px}
+.demo-note{margin:0 18px 8px;font-size:12px;color:var(--mute);border-left:2px solid var(--acc);padding-left:8px}
+.demo-note a{color:inherit}
+#msgs{list-style:none;margin:0;padding:6px 18px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+#msgs li{max-width:85%;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.07);font-size:15px;line-height:1.35;word-wrap:break-word}
+#msgs li.me{align-self:flex-end;background:color-mix(in srgb,var(--acc) 22%,transparent)}
+#msgs li b{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+#msgs li.sys{align-self:center;background:none;color:var(--mute);font-size:12px}
+#chatForm{padding:10px 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+#chatForm input{width:100%;font:inherit;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.send{display:flex;gap:8px}.send input{flex:1}
+@media (min-width:900px){
+  #chat{top:0;right:0;bottom:0;width:var(--panel);border-width:0 0 0 1px}
+  body[data-mode=room] .ui.bottom{right:var(--panel)}
+  body[data-mode=room] .ui.top{right:var(--panel)}
+  #chatToggle,#chatClose{display:none}
+}
+@media (max-width:899px){
+  #chat{left:0;right:0;bottom:0;height:62vh;border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  body.chat-open #chat{transform:none}
+}
+@media (prefers-reduced-motion:reduce){#toast,#flash,#chat{transition:none}}
