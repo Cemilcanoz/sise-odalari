@@ -1,5 +1,7 @@
 # 🍾 Şişe Odaları
 
+**Canlı:** https://cemilcanoz.github.io/sise-odalari/
+
 ![Lobi](docs/lobi.png)
 
 Her şişe bir sohbet odası. Lobide şişeni seç, odaya gir; şişeyi parmağınla ya da telefonunu eğerek çevir, içindeki sıvıyı çalkala, **Shot iç** de ve sarhoşluğun ekrana vurmasını izle. Odadakilerle sohbet et.
@@ -12,12 +14,15 @@ Her şişe bir sohbet odası. Lobide şişeni seç, odaya gir; şişeyi parmağ�
 
 > Oda adları taslak; değiştirmek için `src/bottles/<şişe>.js` içindeki `room` alanı.
 
+![Şişeler yakından](docs/sise-detay.jpg)
+
 ![Oda](docs/oda.png)
 
 ## Ne çalışıyor
 
 - Gerçek zamanlı 3B cam render (three.js): kırılma, ışık süpürmesi, yansıyan zemin, kostik ışık halkaları
-- Şişeler koddan kurulur: ölçü, cam rengi, etiket (canvas çizimi), kapak, sıvı — her şişe tek dosya
+- Şişeler koddan kurulur ve gerçek şişe fotoğraflarına göre ölçülendirildi: serbest boyun profili, kalın cam dibi, kabartmalı etiket baskısı, yaldızlı (metal) etiket bölgeleri, boyun kılıfı — her şişe tek dosya
+- Cin berrak başlar, şişeyi çevirdikçe renklenir, durunca berraklaşır; viski kehribar, Jäger koyu
 - Sıvı her açıda yere paralel kalır, sallayınca çalkalanır, döndürdükçe rengi değişir
 - **Shot iç**: dökme animasyonu, ses, sıvı azalır; sarhoşluk efekti (çift görme, dalga, renk kayması, kamera salınımı), zamanla geçer; **Ayıl** ile sıfırlanır
 - Telefonda eğim ve sallama sensörü (iOS'ta "Sensör" düğmesiyle izin)

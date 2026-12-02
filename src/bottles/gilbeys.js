@@ -43,12 +43,20 @@ function drawLabel(g, W, H) {
   g.font = '400 17px "Josefin Sans"'; g.fillStyle = '#5a5550'; g.fillText('Produced in Great Britain', cx, H * .772);
 }
 
+// yaldız: kalkan kenarı ve kule (drawLabel'daki konumlarla aynı)
+const TOWER = [[-14, 30], [-14, -12], [-20, -12], [-20, -26], [-12, -26], [-12, -20], [-4, -20], [-4, -26], [4, -26], [4, -20], [12, -20], [12, -26], [20, -26], [20, -12], [14, -12], [14, 30]];
+function foil(g, W, H) {
+  const cx = W / 2, ay = H * .165;
+  g.lineWidth = 6; g.beginPath(); g.moveTo(cx - 36, ay - 40); g.lineTo(cx + 36, ay - 40); g.lineTo(cx + 36, ay + 6); g.quadraticCurveTo(cx + 34, ay + 38, cx, ay + 56); g.quadraticCurveTo(cx - 34, ay + 38, cx - 36, ay + 6); g.closePath(); g.stroke();
+  g.beginPath(); TOWER.forEach(([x, y], i) => i ? g.lineTo(cx + x, ay + y) : g.moveTo(cx + x, ay + y)); g.closePath(); g.fill();
+}
+
 function drawCap(g, W, H) {
   const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#b8141d'); gr.addColorStop(1, '#8f0d15');
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
   for (let x = 0; x < W; x += 6) { g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(x, 0, 2, H * .2); g.fillRect(x, H * .82, 2, H * .18); }
   g.fillStyle = '#d6b05a'; g.fillRect(0, H * .2, W, 3); g.fillRect(0, H * .8, W, 3);
-  g.fillStyle = '#e2bd62'; g.font = 'italic 74px "Pinyon Script"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#e2bd62'; g.font = `italic ${Math.round(H * .34)}px "Pinyon Script"`; g.textAlign = 'center'; g.textBaseline = 'middle';
   for (let i = 0; i < 3; i++) { g.save(); g.translate(W * (i + .5) / 3, H * .5); g.rotate(-.12); g.fillText("Gilbey's", 0, 0); g.restore(); }
 }
 
@@ -56,9 +64,9 @@ export default {
   id: 'gilbeys',
   name: "Gilbey's",
   room: { title: 'Sakin Masa', tagline: 'Sohbet, dertleşme, kafa dinleme', accent: '#5dffc8' },
-  dims: { W: 108, D: 54, BODY: 166, SH: 204, NECK: 218, neckR: 14, n: 3.4, shoulderPow: 1.3 },
+  dims: { W: 108, D: 54, BODY: 166, SH: 204, NECK: 218, neckR: 14, n: 3.4, shoulderPow: 1.3, base: 9 },
   glass: { attenuationColor: '#e9f7f1', attenuationDistance: 900 },
-  label: { w: 94, h: 146, y0: 14, texW: 1024, texH: 1408, draw: drawLabel },
+  label: { w: 94, h: 146, y0: 14, texW: 1024, texH: 1408, draw: drawLabel, foil, bump: .45 },
   cap: { r: 16, y0: 212, y1: 246, draw: drawCap, top: { color: '#d8b25c', metalness: 1, roughness: .22 }, tamper: '#9a0f17' },
-  liquid: { hue: .44, sat: .95, light: .42, hueSpeed: .045, fill: .72 },   // ardıç yeşili; döndükçe tüm renklere kayar
+  liquid: { clear: true, hue: .44, sat: .95, light: .42, hueSpeed: .045, fill: .72 },   // cin: berrak başlar; döndükçe renklenir (ardıç yeşilinden tüm renklere), durunca berraklaşır
 };
